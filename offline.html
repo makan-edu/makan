@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>مكان — مفيش اتصال</title>
+<meta name="theme-color" content="#0E8577" />
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+         font-family: "Almarai", "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: #F5FAF8; color: #123B33; }
+  .card { max-width: 420px; width: 100%; background: #fff; border: 1px solid #DCEBE6; border-radius: 20px;
+          padding: 28px 22px; text-align: center; box-shadow: 0 10px 30px rgba(14,133,119,.08); }
+  .logo { width: 96px; height: auto; margin: 0 auto 14px; display: block; }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  p { font-size: 17px; line-height: 1.9; color: #4B6B63; margin: 0 0 18px; }
+  button { font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: #0E8577;
+           border: 0; border-radius: 14px; padding: 12px 22px; cursor: pointer; }
+  button:active { transform: scale(.98); }
+  a { display: inline-block; margin-top: 12px; color: #0E8577; font-size: 15px; text-decoration: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="icons/icon-192.png" alt="مكان" />
+    <h1>مفيش اتصال بالإنترنت</h1>
+    <p>الصفحة محتاجة نت عشان تفتح. راجع اتصالك وجرّب تاني.</p>
+    <button type="button" onclick="location.replace('./')">جرّب تاني</button>
+    <br />
+    <a href="./">الرئيسية</a>
+  </main>
+</body>
+</html>

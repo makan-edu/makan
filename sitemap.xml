@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Makan sitemap — intentionally short: the site is a single-page app on GitHub Pages, and every deep route (/teachers, /library, /games, ...) is served via 404.html with an HTTP 404 status, which Google will not index. Only the homepage returns 200, so only it is listed here. If hosting ever moves to a server that returns 200 for deep routes, add them. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://makan.dpdns.org/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

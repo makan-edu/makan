@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<script>!function(){var p=location.pathname,b=(p==="/makan"||p.indexOf("/makan/")===0)?"/makan/":"/";var e=document.createElement("base");e.href=b;document.head.appendChild(e)}();</script>
+<meta name="theme-color" content="#0E8577"/>
+<meta name="description" content="مكان — منصة تعليمية: حصص مباشرة، مكتبة ملازم، ومتابعة لولي الأمر."/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="مكان"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<title>مكان MAKAN</title>
+<style>
+  /* شريط تحديث النسخة + دعوة التثبيت — ثابت فوق المحتوى، RTL، وآمن مع الحواف */
+  .mk-pwa{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;
+    display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;
+    background:#0E8577;color:#fff;box-shadow:0 10px 28px rgba(11,60,53,.28);
+    font-family:"Almarai","Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+  .mk-pwa.on{display:flex}
+  .mk-pwa-tx{flex:1;min-width:0}
+  .mk-pwa-tx b{display:block;font-size:16px}
+  .mk-pwa-tx small{display:block;font-size:14px;opacity:.9}
+  .mk-pwa button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+  .mk-pwa .yes{background:#fff;color:#0B5D53}
+  .mk-pwa .no{background:rgba(255,255,255,.16);color:#fff}
+  @media (min-width:900px){ .mk-pwa{inset-inline:auto;right:24px;left:auto;max-width:420px} }
+/* --- audit fix: error 2 --- */
+.mk-session-bar{display:none!important}
+/* --- audit fix: error 9 --- */
+html{scroll-padding-top:96px}
+.mk-find{scroll-margin-top:96px}
+/* --- audit fix: error 11 --- */
+.apk-game-card .gc-body b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+.apk-picks .apk-game-card .gc-train,.apk-games-grid .apk-game-card .gc-train{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+/* --- audit fix: error 15 (desktop only; see note) --- */
+@media (min-width:981px){.visitor-bar{position:sticky!important;top:66px;z-index:59}}
+.visitor-bar .wrap>div{overflow:visible;white-space:normal}
+/* --- audit fix: error 18 --- */
+[data-theme=dark] .mk-empty-tx,[data-theme=dark] .mk-empty-row b{color:#E4F3EE}
+[data-theme=dark] .mk-empty-hint{color:#C2E8DD}
+[data-theme=dark] .mk2-cta .mk2-cta-btn{color:#3a2802!important}
+/* --- audit fix: error 19 (CSS part; img attributes are a separate bundle edit) --- */
+.mk-blog-card-img,.mk-blog-feat-img{background:#E1F0EB}
+.mk-blog-card-img img,.mk-blog-feat-img img{background:#E1F0EB}
+/* --- audit fix: error 20 --- */
+.mk2-hero-logo{height:180px!important}
+@media (max-width:760px){.mk2-hero-logo{height:96px!important}}
+/* --- langfix2: balance home-row cards + featured section (spacing/alignment only) --- */
+/* home-row: make each card a flex column so content distributes and buttons align */
+.mk2-home-row .mk2-proft{display:flex;flex-direction:column}
+.mk2-home-row .mk2-proft>div{flex:1;align-content:center}
+.mk2-home-row .mk2-subjects{display:flex;flex-direction:column}
+.mk2-home-row .mk2-subj-grid{flex:1;align-content:center}
+/* numbers card: center each stat (number + label) inside its cell + gap between them */
+.mk2-home-row .stats-grid>div{display:flex;align-items:center;justify-content:center;gap:6px}
+/* featured section: equalize the two cards (remove mk-empty 8px margins) + center left card content */
+.mk-featured2 .mk-empty{margin:0;justify-content:center}
+/* --- trophy CTA overlay (text-free trophy image; CTA now real HTML text, translated) --- */
+.mk-trophy-tx{position:absolute;right:18px;top:50%;transform:translateY(-50%);text-align:center;z-index:2;max-width:62%}
+.mk-trophy-tx b{display:block;color:#fff;font-size:clamp(16px,3.4vw,24px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.mk-trophy-tx span{display:inline-block;margin-top:10px;background:linear-gradient(180deg,#FFC93C,#F5A623);color:#3a2802;font-weight:800;font-size:15px;padding:9px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+</style>
+  <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
+  <link rel="modulepreload" crossorigin href="assets/vendor-react-wO_Kuur-.js">
+  <link rel="stylesheet" crossorigin href="assets/index-6QL31Y6-.css">
+</head>
+<body><div id="root"></div>
+<div class="mk-pwa" id="mk-pwa-update" role="status" aria-live="polite">
+  <span class="mk-pwa-tx"><b>في نسخة جديدة من مكان</b><small>حدّث عشان تشوف آخر التحديثات.</small></span>
+  <button class="yes" type="button" id="mk-pwa-update-btn">تحديث</button>
+  <button class="no" type="button" id="mk-pwa-update-later">بعدين</button>
+</div>
+<div class="mk-pwa" id="mk-pwa-install" role="dialog" aria-label="تثبيت التطبيق">
+  <span class="mk-pwa-tx"><b>ثبّت مكان على شاشتك</b><small>يفتح بسرعة وبشاشة كاملة.</small></span>
+  <button class="yes" type="button" id="mk-pwa-install-btn">تثبيت</button>
+  <button class="no" type="button" id="mk-pwa-install-no">مش دلوقتي</button>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+
+  /* ---- دعوة التثبيت (أندرويد/كروم) ---- */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('makan-a2hs') === 'off'; } catch (err) { dismissed = false; }
+    if (dismissed || isStandalone) return;
+    setTimeout(function () { $('mk-pwa-install').classList.add('on'); }, 6000);
+  });
+  $('mk-pwa-install-no').addEventListener('click', function () {
+    $('mk-pwa-install').classList.remove('on');
+    try { localStorage.setItem('makan-a2hs', 'off'); } catch (err) {}
+  });
+  $('mk-pwa-install-btn').addEventListener('click', function () {
+    $('mk-pwa-install').classList.remove('on');
+    if (deferred && deferred.prompt) { deferred.prompt(); deferred = null; }
+  });
+  window.addEventListener('appinstalled', function () { $('mk-pwa-install').classList.remove('on'); });
+
+  /* ---- تحديث النسخة ---- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        function offer(worker) {
+          $('mk-pwa-update').classList.add('on');
+          $('mk-pwa-update-btn').onclick = function () {
+            $('mk-pwa-update').classList.remove('on');
+            worker.postMessage({ type: 'SKIP_WAITING' });
+          };
+          $('mk-pwa-update-later').onclick = function () { $('mk-pwa-update').classList.remove('on'); };
+        }
+        if (reg.waiting) offer(reg.waiting);
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) offer(nw);
+          });
+        });
+        var reloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (reloading) return;
+          reloading = true;
+          location.reload();
+        });
+      }).catch(function () {});
+    });
+  }
+})();
+</script>
+</body></html>
