@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <script>!function(){var p=location.pathname,b=(p==="/makan"||p.indexOf("/makan/")===0)?"/makan/":"/";var e=document.createElement("base");e.href=b;document.head.appendChild(e)}();</script>
-<meta name="theme-color" content="#0E8577"/>
+<meta name="theme-color" content="#012D6A"/>
 <meta name="description" content="مكان — منصة تعليمية: حصص مباشرة، مكتبة ملازم، ومتابعة لولي الأمر."/>
 <link rel="manifest" href="manifest.webmanifest"/>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
@@ -15,14 +15,14 @@
   /* شريط تحديث النسخة + دعوة التثبيت — ثابت فوق المحتوى، RTL، وآمن مع الحواف */
   .mk-pwa{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;
     display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;
-    background:#0E8577;color:#fff;box-shadow:0 10px 28px rgba(11,60,53,.28);
+    background:#012D6A;color:#fff;box-shadow:0 10px 28px rgba(1,45,106,.28);
     font-family:"Almarai","Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
   .mk-pwa.on{display:flex}
   .mk-pwa-tx{flex:1;min-width:0}
   .mk-pwa-tx b{display:block;font-size:16px}
   .mk-pwa-tx small{display:block;font-size:14px;opacity:.9}
   .mk-pwa button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:9px 14px;cursor:pointer;white-space:nowrap}
-  .mk-pwa .yes{background:#fff;color:#0B5D53}
+  .mk-pwa .yes{background:#fff;color:#0B245D}
   .mk-pwa .no{background:rgba(255,255,255,.16);color:#fff}
   @media (min-width:900px){ .mk-pwa{inset-inline:auto;right:24px;left:auto;max-width:420px} }
 /* --- audit fix: error 2 --- */
@@ -37,12 +37,12 @@ html{scroll-padding-top:96px}
 @media (min-width:981px){.visitor-bar{position:sticky!important;top:66px;z-index:59}}
 .visitor-bar .wrap>div{overflow:visible;white-space:normal}
 /* --- audit fix: error 18 --- */
-[data-theme=dark] .mk-empty-tx,[data-theme=dark] .mk-empty-row b{color:#E4F3EE}
-[data-theme=dark] .mk-empty-hint{color:#C2E8DD}
-[data-theme=dark] .mk2-cta .mk2-cta-btn{color:#3a2802!important}
+[data-theme=dark] .mk-empty-tx,[data-theme=dark] .mk-empty-row b{color:#E4E9F3}
+[data-theme=dark] .mk-empty-hint{color:#C2CDE8}
+[data-theme=dark] .mk2-cta .mk2-cta-btn{color:#3A2602!important}
 /* --- audit fix: error 19 (CSS part; img attributes are a separate bundle edit) --- */
-.mk-blog-card-img,.mk-blog-feat-img{background:#E1F0EB}
-.mk-blog-card-img img,.mk-blog-feat-img img{background:#E1F0EB}
+.mk-blog-card-img,.mk-blog-feat-img{background:#E1E5F0}
+.mk-blog-card-img img,.mk-blog-feat-img img{background:#E1E5F0}
 /* --- audit fix: error 20 --- */
 .mk2-hero-logo{height:180px!important}
 @media (max-width:760px){.mk2-hero-logo{height:96px!important}}
@@ -59,7 +59,7 @@ html{scroll-padding-top:96px}
 /* --- trophy CTA overlay (text-free trophy image; CTA now real HTML text, translated) --- */
 .mk-trophy-tx{position:absolute;right:18px;top:50%;transform:translateY(-50%);text-align:center;z-index:2;max-width:62%}
 .mk-trophy-tx b{display:block;color:#fff;font-size:clamp(16px,3.4vw,24px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.55)}
-.mk-trophy-tx span{display:inline-block;margin-top:10px;background:linear-gradient(180deg,#FFC93C,#F5A623);color:#3a2802;font-weight:800;font-size:15px;padding:9px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.mk-trophy-tx span{display:inline-block;margin-top:10px;background:linear-gradient(180deg,#FFBB3C,#F5AC23);color:#3A2602;font-weight:800;font-size:15px;padding:9px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 </style>
   <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
   <link rel="modulepreload" crossorigin href="assets/vendor-react-wO_Kuur-.js">
