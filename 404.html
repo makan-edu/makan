@@ -454,8 +454,8 @@ body.mk56-home{overflow-x:hidden;overflow-x:clip}
   .mk56-top-arrow{width:36px;height:36px;font-size:20px}
   .mk56-top-crown{font-size:14px;top:-9px}
 }
-@media (max-width:1100px){
-  /* (3) header: the 4 nav items + both buttons + logo do not fit in one row at 901-1100px (the login pill covered "خريطة المنصة" on Wael's phone at ~980px); the hamburger toggle already exists for mobile — this only extends its breakpoint so nothing can overlap at ANY width in this range */
+@media (max-width:900px){
+  /* makan-59 REVERT: the hamburger below 1100px is REMOVED — the mockup shows all 4 nav items inline at every desktop/tablet width. The nav now hides behind the toggle ONLY at <=900px (small tablet + mobile, same mechanism as the base <=760px block); at >=901px the nav is always inline and the header fits by scaling down (see the makan-59 block). */
   .mk56-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#041745;flex-direction:column;align-items:stretch;padding:10px 16px 14px;gap:4px;border-radius:0 0 18px 18px;box-shadow:0 14px 24px rgba(0,0,0,.3);z-index:70}
   .mk56-nav.mk56-nav-open{display:flex}
   .mk56-nav a{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -469,8 +469,180 @@ body.mk56-home{overflow-x:hidden;overflow-x:clip}
   /* (1) mobile column: ABC back below the button (order: mascot, title, chips, button, ABC) */
   .mk56-sesame-abc{display:flex;font-size:40px;justify-content:center;margin-top:4px}
 }
+/* --- makan-59: pixel-faithful mockup rebuild (Wael 2026-12-11: "برضو مش نفس الشكل انت مبوظ الشكل خالص" + "انسخ الشكل تفصيلا" — copy the shape in detail, don't add, don't delete) --- */
+/* Measured from assets/homepage-design-reference.jpg (1536x864): header navy y0-82 (strip y0-25, nav y25-82); hero photo x0-855 (55.7%) y85-340 (ratio ~3.35, matches the 880x243 mockup crop); headline right x900-1450 (title ~35px); search bar y266-312; quick strip y342-384; sesame banner y400-545; top-month navy band y556-650; why heading y665-690, cards y700-790; footer CTA navy y790-864. */
+/* REVERTS vs makan-57/58: (1) hamburger below 1100px REMOVED (the makan-58 block above is now max-width:900px) — full nav inline >=901px, header fits by scaling; (2) BIG mockup logo restored (base 168px img, ~192px chip); (3) sesame title back to WHITE "ألعاب"/"للغات" + GOLD "سمسم" (mockup) at >=901px; (4) hero photo back to the mockup's own wide-strip framing (assets/makan-hero-mockup.jpg, aspect-ratio 880/243, top-left — NOT the makan-58 col/wide crops, and NOT stretched to fill the column height with cover). */
+/* NEW vs makan-58: the app's global cap (.mk-app>* max-width:1280px, specificity 0,3,2, external stylesheet after this <style>) narrows every homepage section at >1280px viewports — the mockup is FULL-BLEED (photo starts at x=0, bands span the width). Lifted for the homepage sections at >=901px only (mobile keeps the cap; viewport <1280 there, cap inert anyway). */
+@media (min-width:901px){
+  /* (0) full-bleed cap lift: max-width/width need !important to beat the 0,3,2 cap rule; margin-inline:16px restores the sections' own side gutters (sesame/top/why) */
+  body.mk56-home .mk-app>.mk56-topstrip,
+  body.mk56-home .mk-app>.mk56-hero,
+  body.mk56-home .mk-app>.mk56-sesame,
+  body.mk56-home .mk-app>.mk56-top,
+  body.mk56-home .mk-app>.mk56-why,
+  body.mk56-home .mk-app>.mk56-footcta{max-width:none!important;width:auto!important}
+  body.mk56-home .mk-app>.mk56-sesame,
+  body.mk56-home .mk-app>.mk56-top,
+  body.mk56-home .mk-app>.mk56-why{margin-inline:16px!important}
+  body.mk56-home .mk-app>.mk56-quick{max-width:none!important;width:min(1400px,calc(100% - 32px))!important}
+  body.mk56-home .mk56-topstrip-in,
+  body.mk56-home .mk56-hdr-in,
+  body.mk56-home .mk56-hero-in{max-width:none}
+  /* (2) BIG mockup logo restored: beats the makan-57 74px override (same specificity, later rule) */
+  .mk56-logo-img{width:168px;height:auto}
+  /* (3) sesame title: WHITE + GOLD as in the mockup (the .mk56-gold-w "سمسم" span is already gold). Desktop only — mobile (<=900px) keeps the dark-navy #011E46 for readability on the stacked banner. */
+  .mk56-sesame-txt h2{color:#fff}
+  /* (4) hero: content-driven height (NOT the makan-57 330px min-height); photo is a wide strip at top-left at its natural ratio, so all faces + the globe show with NO side crop */
+  .mk56-hero{min-height:0}
+  .mk56-hero-photo{width:56%;top:0;bottom:auto;aspect-ratio:880/243}
+  .mk56-hero .mk56-hero-in{justify-content:flex-start;padding-top:20px;padding-bottom:24px}
+  .mk56-hero-title{font-size:clamp(24px,2.3vw,35px)}
+  .mk56-hero-tag{font-size:clamp(15px,1.5vw,20px);margin:10px 0 6px}
+  .mk56-hero-sub{font-size:clamp(13px,1.1vw,15.5px);margin-bottom:14px}
+  .mk56-hero-search{padding:6px 8px 6px 6px}
+}
+@media (min-width:901px) and (max-width:1250px){
+  /* (1) compact inline header: full nav (no hamburger) fits by scaling down proportionally — logo, nav font, gaps, buttons all smaller, nothing hidden. Range extends to 1250px: the full-size header (168px logo + 16px nav) only fits from ~1251px up. */
+  .mk56-hdr .mk56-logo-img{width:128px;height:auto}
+  .mk56-hdr .mk56-hdr-in{gap:10px}
+  .mk56-nav{gap:10px}
+  .mk56-nav a{font-size:13px;gap:6px}
+  .mk56-nav a svg{width:18px;height:18px}
+  .mk56-hdr .mk56-hdr-acts{gap:8px}
+  .mk56-login{padding:6px 10px;font-size:11.5px}
+  .mk56-gold-btn{padding:7px 12px;font-size:12.5px}
+  /* hero text scales with the range so the strip still sits under the photo */
+  .mk56-hero-title{font-size:22px}
+  .mk56-hero-tag{font-size:14px;margin:8px 0 5px}
+  .mk56-hero-sub{font-size:12.5px;margin-bottom:10px}
+  .mk56-hero .mk56-hero-in{padding-top:12px;padding-bottom:14px}
+}
+/* --- makan-59 vertical rhythm: compress sections to the mockup's heights --- */
+/* The first 1536px render matched the mockup in elements/order/colors/framing but was
+   ~165px taller by the why-heading (footer CTA pushed below the 864px fold). Measured
+   from the mockup (1536x864): header 82, hero ~255, strip ~60, sesame banner 145,
+   top-month band 94, why ~125, footer CTA 74. The site's sections were each taller:
+   header ~105 (logo chip ~110px — the 1.79-ratio mark asset cannot make the mockup's
+   wide-short 433x72 chip; no wide-short logo asset exists, so the chip stays and the
+   header ends ~9px taller than the mockup after this), strip ~90 (icon 26 + stacked
+   label + 10px item padding), sesame ~210 incl. 26px margins, top-month ~132 incl.
+   margins, why cards ~140. These >=901px overrides compress PADDINGS/MARGINS/GAPS
+   only — no content removed, no element hidden, fonts stay at the mockup's sizes.
+   Mobile (<=900px) keeps the roomier spacing. */
+@media (min-width:901px){
+  /* header: ~105 -> ~91px (hdr-in padding 24 -> 14px, logo box padding 10 -> 6px) */
+  .mk56-hdr .mk56-hdr-in{padding:6px 0 8px}
+  .mk56-hdr .mk56-logo{padding:4px 10px 2px}
+  /* strip: ~90 -> ~63px (mockup ~60) */
+  .mk56-quick{padding:4px}
+  .mk56-quick a{padding:6px 4px;gap:5px;font-size:13.5px}
+  .mk56-quick a svg{width:20px;height:20px}
+  /* sesame: banner ~158 -> ~142px, section ~210 -> ~166px (mockup banner 145, section ~172) */
+  .mk56-sesame{padding:12px 26px;margin:14px 16px 10px}
+  /* top-month: band ~100 -> ~88px, section ~132 -> ~100px (mockup band 94, section ~105) */
+  .mk56-top{padding:12px 22px;margin:4px 16px 8px}
+  /* why: heading gap 20 -> 12px, cards ~140 -> ~102px, top/bottom margins 8/30 -> 4/18px */
+  .mk56-why{margin:4px 16px 18px}
+  .mk56-why-h{margin:0 0 12px}
+  .mk56-why-card{padding:6px 12px;gap:5px}
+  .mk56-why-card small{line-height:1.5}
+  .mk56-why-ico{font-size:22px}
+  /* footer CTA: compact like the mockup's 74px band (wave 52 -> 40px, inner padding 48 -> 34px) */
+  .mk56-wave{height:40px}
+  .mk56-footcta-in{padding:16px 26px 18px}
+}
 
 
+
+/* --- makan-60: mockup-detail fixes (Wael 2026-12-11 08:50 EET: "اللوجو مش مظبوط و الشخصيات الاوائل مش مظبوطة و شكل التليفون مش مظبوط حاجات فوق و حاجات تحت ، كمان البوت و الرد مش نفس اللون و العاب سمسم و اللي حواليها مش نفس الشكل و لا نفس المقاسات" + 08:51 EET correction "احذف شخصيات الاوائل و سيب الخط الازرق فاضي") --- */
+/* Measured from assets/homepage-design-reference.jpg (1536x864): logo wordmark content x1316-1445 y27-94 (137x70, cap+gold book+"Makan"); sesame banner x38-1501 y400-545 (h~145), mascot ~110px tall (x119-304 y408-504), "ابدأ الآن" button ~180x60 (x950-1130 y460-519), ABC ~85px tall (x1290-1530 y440-515), Big Ben ~120px tall far right (x1485-1530), small yellow stars x~70/300/510/775/1120, green bushes bottom-left x41-299 y480-524 (~45px tall); top-month band y556-650 (h~94), trophy ~78x67px, title "أوائل الشهر" ~32px; chatbot popup button bright blue in mockup with a mic icon, bot itself navy — Wael wants bot and reply the SAME color, so the reply takes the bot's navy blue. */
+@media (min-width:1251px){
+  /* (1) logo: the cropped wordmark asset (137x70) at 1:1 — replaces the 168px figures mark */
+  .mk56-logo-img{width:137px;height:auto}
+  /* (4) sesame: title 34px (mockup), ABC 85px, Big Ben 60x120 (viewBox 60x120) */
+  .mk56-sesame-txt h2{font-size:34px}
+  .mk56-sesame-abc{font-size:85px}
+  .mk56-sesame-ben{width:60px;height:120px;color:rgba(1,45,106,.38)}
+  /* (2) top-month: trophy 64px + title 32px (mockup ~78px trophy, ~32px title) now the band is people-free */
+  .mk56-top-trophy{font-size:64px}
+  .mk56-top-head h2{font-size:32px}
+  .mk56-top-head p{font-size:15px}
+}
+@media (min-width:901px){
+  /* (2) top-month: the carousel is gone — the head (trophy+title) stays on the LEFT like the mockup (RTL flex-end = left) */
+  .mk56-top-inner{justify-content:flex-end}
+  /* (4) sesame: mascot 110px (mockup), subtitle 15px, language chips as white pills (mockup), button ~180x60 */
+  .mk56-sesame-mascot{width:110px;height:110px}
+  .mk56-sesame-txt p{font-size:15px}
+  .mk56-sesame-langs span{background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:#12324F;box-shadow:0 2px 6px rgba(1,45,106,.12)}
+  .mk56-sesame .mk56-gold-btn{padding:16px 36px;font-size:18px}
+  /* (4) decorations: small yellow 4-point stars across the top + green bushes bottom-left (mockup) — behind the content */
+  .mk56-sesame-stars{position:absolute;top:12px;left:24px;right:24px;display:flex;justify-content:space-between;pointer-events:none;z-index:0}
+  .mk56-star{width:16px;height:16px;background:#F5C518;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+  .mk56-sesame-bushes{position:absolute;left:16px;bottom:0;display:flex;align-items:flex-end;pointer-events:none;z-index:0}
+  .mk56-bush{width:90px;height:38px;background:#43A047;border-radius:50% 50% 0 0;margin-left:-16px}
+  .mk56-bush:nth-child(2){height:45px;background:#2E7D32}
+  .mk56-bush:nth-child(3){height:36px;background:#66BB6A}
+  .mk56-sesame-mascot,.mk56-sesame-txt,.mk56-sesame .mk56-gold-btn,.mk56-sesame-abc{position:relative;z-index:1}
+}
+@media (min-width:901px) and (max-width:1250px){
+  /* (2) top-month trophy scales down in the tablet range (was 40px for the 4-person fit) */
+  .mk56-top-trophy{font-size:56px}
+}
+/* (3) chatbot: the "تحدث الآن" reply button is the SAME blue as the floating bot button (navy gradient), not gold */
+.mk55-bubble-go{background:linear-gradient(135deg,#012D6A,#0A276B);color:#fff}
+@media (max-width:760px){
+  /* (5) quick strip: one clean unit — 3+2 centered, labels never wrap */
+  .mk56-quick{justify-content:center;gap:6px;padding:10px 8px}
+  .mk56-quick a{flex:0 0 30%;white-space:nowrap;font-size:11.5px;padding:8px 2px}
+  /* (5) sesame column: even spacing; decorations hidden on the stacked banner */
+  .mk56-sesame{gap:14px}
+  .mk56-sesame-stars,.mk56-sesame-bushes{display:none}
+  /* (2) top-month: title block centered now that the carousel is gone */
+  .mk56-top-head{justify-content:center}
+  /* (5) floating theme/lang dock sits ABOVE the fixed bottom tabbar (was bottom:16px, hidden behind it) */
+  .mk-dock{bottom:72px!important}
+  /* (5) chatbot bubble stacks ABOVE the dock on mobile (was bottom:16px, covering the tabbar's home item) */
+  .mk55-bubble{bottom:120px}
+  /* (5) page bottom clears the fixed tabbar so the footer is never covered */
+  body.mk56-home .mk-app{padding-bottom:64px}
+}
+/* --- makan-61: homepage IS the mockup image + working hotspots (Wael 2026-12-11 09:13 EET: "امسح اللي موجود عندك في التصميم خالص كوجهة رئيسية فقط و حط دا و بعد دا ركب فيه الادوات بتاعته و فعل الزراير بتاعته" + 09:17 EET correction "امسح لوحة الإدارة طبعا") --- */
+/* The homepage route renders ONLY assets/homepage-design.jpg — the mockup with "لوحة الإدارة" painted out of the navy nav bar with the bar's own navy (the original assets/homepage-design-reference.jpg is untouched). Every button is a transparent %-positioned hotspot over the image, so the page matches the mockup pixel-perfectly by construction and the buttons track the image at any width. The old mk56 homepage sections are gone from the route (their functions stay in the bundle as dead code, unreferenced — see test-makan61-image.cjs). */
+/* Measured hotspot zones from the 1536x864 image (left/top/width/height in %): top strip y0.58-3.71 (مركز المساعدة x9.44-17.25, تواصل معنا x19.21-25.39, سجل دخولك x89.84-95.70); nav y4.17-9.26 (تسجيل الدخول x6.84-18.56, إنشاء حساب مجاني x18.88-31.90, خريطة المنصة x42.97-52.41, الألعاب x54.04-59.25, مركز مكان x61.20-68.04, العروض x69.66-74.87, logo x84.64-98.96 y1.16-11.58); search y28.94-36.81 (بحث x58.59-69.33, input x69.66-93.10); quick strip y37.27-45.49 (الدعم الفني x6.18-22.78, التقييمات x22.79-41.67, المكتبة x41.67-60.55, الدروس المباشرة x60.55-79.10, المدرسين المتميزين x79.10-97.00); sesame chips y57.64-62.27 (English x30.60-38.41, Deutsch x39.71-48.17, Français x49.48-57.94), ابدأ الآن x61.85-73.57 y53.24-60.18; chatbot cluster x90.17-99.74 y75-100 (bubble+robot+تحدث الآن). NO hotspot for لوحة الإدارة — it is painted out of the image AND has no control. */
+body.mk61-home{overflow-x:hidden;overflow-x:clip}
+/* full-bleed image: beat the app's global .mk-app>* 1280px cap (specificity 0,3,2, external stylesheet after this <style>) */
+body.mk61-home .mk-app>.mk61-imgwrap{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+.mk61-imgwrap{position:relative;line-height:0}
+.mk61-img{display:block;width:100%;height:auto}
+.mk61-hs{position:absolute;display:block;background:transparent;border:0;padding:0;margin:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;z-index:2}
+.mk61-hs:focus-visible{outline:3px solid #F69604;outline-offset:2px;border-radius:8px}
+.mk61-hs-tx{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mk61-search-input{position:absolute;display:block;border:0;outline:0;padding:0 14px;margin:0;font-size:18px;font-family:inherit;color:#012D6A;border-radius:999px;z-index:2}
+.mk61-search-input:focus{box-shadow:0 0 0 3px rgba(246,150,4,.55)}
+/* the image already carries the header/nav/logo + the chatbot robot: hide the floating duplicates on the homepage route only (other pages keep them) */
+body.mk61-home .mk-dock{display:none!important}
+body.mk61-home .mk55-bubble{display:none!important}
+/* page bottom clears the fixed mobile tabbar so the footer is never covered */
+body.mk61-home .mk-app{padding-bottom:64px}
+/* --- makan-66: mobile homepage IS Wael's OWN mobile design image (Wael 2026-12-11 14:36 EET: "و حط النسخة دي و فعل الزراير" + "لا ما تحطش صور من عندك" + "استخدم دي ع طول") --- */
+/* The mobile homepage (<=760px) renders assets/homepage-mobile-design.jpg (900x1600 portrait — Wael's own file, used directly; NO generated/cropped/substitute image) full-width with transparent %-positioned hotspots over its buttons + a real transparent search input, wired to the existing routes/handlers. The makan-64 viewport swap (fixed desktop-width miniature) is DELETED completely — the homepage viewport is plain width=device-width again. The base .mk61-scroll rule (desktop hotspot positioning context) is kept. Desktop (>=901px) is UNCHANGED: the cleaned desktop image + its 21 hotspots. */
+/* Measured hotspot zones from the 900x1600 mobile image (left/top/width/height in %): hamburger x3.3-10.0 y1.6-4.7; تسجيل الدخول x12.2-41.1 y0.9-5.3; logo x77.2-97.8 y0.3-6.6; search y25.3-28.7 (بحث x4.4-26.6, input x27.8-97.8); quick strip y30.3-34.7 (الدعم الفني x2.2-20.0, التقييمات x21.1-41.7, المكتبة x42.8-60.6, الدروس المباشرة x61.7-79.5, المدرسين المتميزين x80.6-98.4); sesame chips y45.0-48.1 (English x32.8-48.4, Deutsch x48.9-64.5, Français x65.0-82.8), ابدأ الآن x76.7-96.7 y43.4-48.1; chatbot cluster x71.1-98.9 y88.1-99.3 (robot + تحدث الآن). NO admin hotspot anywhere. */
+.mk61-scroll{position:relative;line-height:0}
+.mk66-mimgwrap{position:relative;line-height:0;display:none}
+.mk66-mimg{display:block;width:100%;height:auto}
+.mk66-mscroll{position:relative;line-height:0}
+.mk66-menu{position:absolute;top:5.5%;left:3%;z-index:5;background:#012D6A;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(1,45,106,.45);min-width:180px;line-height:1.4}
+.mk66-menu-link{display:block;color:#fff!important;text-decoration:none;padding:11px 14px;font-size:15px;font-weight:700;border-radius:9px}
+.mk66-menu-link:active{background:rgba(255,255,255,.14)}
+.mk66-menu-backdrop{position:absolute;inset:0;z-index:4;background:transparent;border:0;padding:0;margin:0;cursor:pointer}
+.mk66-burger{min-height:0!important}
+.mk66-search-input{min-height:0!important}
+body.mk61-home .mk-app>.mk66-mimgwrap{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+@media (max-width:760px){body.mk61-home .mk-app>.mk61-imgwrap{display:none!important}.mk66-mimgwrap{display:block}}
+/* --- makan-67: mobile homepage ends at Wael's mobile design image — no tabbar, no footer below it (Wael 2026-12-11 14:50 EET: "انت برضو زودت الجزء اللي تحت من اول الرئيسية ليه" + "في الموبايل") --- */
+/* Below the mobile design image the makan-66 render showed the mobile tabbar (الرئيسية / المدرسون / المكتبة / الالعاب / دخول) and then the global footer (links, the "بوت مكان" card, copyright) — none of that is in Wael's image, which ends at the CTA + navy/gold wave. On the MOBILE homepage route only (body.mk61-home is added by the homepage component An() on mount and removed on unmount, so it is true ONLY on the homepage route), at <=760px, hide BOTH the fixed tabbar (nav.mk-tabbar, rendered by cp) and the global footer (footer.mk-muse-foot, rendered by We via AutoChrome/Mx) and zero the 64px bottom padding the makan-61 block reserves for the tabbar — so the page ends exactly at the image. Desktop (>=901px) is UNCHANGED: the footer stays below the image and the 64px padding stays. Other routes are UNCHANGED: the hide rules are scoped to body.mk61-home, so the tabbar/footer keep showing everywhere else. */
+@media (max-width:760px){body.mk61-home .mk-tabbar{display:none!important}body.mk61-home footer.mk-muse-foot{display:none!important}body.mk61-home .mk-app{padding-bottom:0!important}}
 </style>
   <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
   <link rel="modulepreload" crossorigin href="assets/vendor-react-wO_Kuur-.js">
