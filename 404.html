@@ -333,6 +333,94 @@ body.mk56-home .visitor-bar{display:none!important}
 [data-theme=dark] .mk56-why-card b,[data-theme=dark] .mk56-why-h{color:#EAF0FB}
 [data-theme=dark] .mk56-why-card small{color:#A9B7D2}
 [data-theme=dark] .mk56-footcta{background:#0B1526}
+/* --- makan-57: mobile layout fixes + desktop hero/header overlaps (Wael 2026-12-11: "نظم صح و اعمل فحص الاتنين قبل ما تبعت") --- */
+html{overflow-x:clip}
+body.mk56-home{overflow-x:hidden;overflow-x:clip}
+/* D3 + mobile #3: the code-search row is hidden inside the homepage hero on ALL viewports (mockup hero has ONE search bar only). It stays on /teachers. */
+.mk56-codesearch{display:none!important}
+/* D2: strip links sit on the LEFT as in the mockup (RTL flex-end = left), clear of the logo box on the right */
+.mk56-topstrip-links{flex:1;min-width:0;justify-content:flex-end}
+/* sesame title contrast (desktop + mobile): deepen the navy of "ألعاب / للغات" */
+.mk56-sesame-txt h2{color:#011E46;font-weight:900}
+/* nav contrast fix (found in the 1920px render: nav links + "تسجيل الدخول" were dark-on-navy, barely readable — the mk56 light-color rules lose to a later .mk-app a{color:inherit}); !important so it wins on every viewport, incl. the mobile dropdown */
+.mk56-nav a,.mk56-login{color:#E7ECF7!important}
+.mk56-nav a:hover{color:#FFC14D!important}
+/* short create-account label for narrow headers (full label stays in the bundle; CSS picks which span shows) */
+.mk56-acts-short{display:none}
+@media (min-width:901px){
+  /* D2: top strip is its own full row above the navy bar, fully visible; the strip sign link is hidden (the header already has the create-account button) so the logo can overlap the strip empty right side without covering any link */
+  .mk56-topstrip .mk56-topstrip-in{padding:8px 20px;min-height:36px;box-sizing:border-box}
+  .mk56-topstrip a{line-height:1.5}
+  .mk56-topstrip-sign{display:none}
+  /* D2+D4: header inner keeps its real vertical padding (beats the later .wrap rule) so the logo box stays inside the header: smaller mark (was 168px wide) + same -34px overlap, so its top is never clipped by the viewport and its bottom never crosses the gold line */
+  .mk56-hdr .mk56-hdr-in{padding-top:10px;padding-bottom:14px}
+  .mk56-logo-img{height:74px;width:auto}
+  /* D1: TWO-COLUMN hero - photo confined to the LEFT column; headline + sublines + search on the RIGHT over a clean light panel (RTL: flex-start = right side), text NEVER on the photo; top clearance so the headline can never be cut by the header */
+  .mk56-hero{min-height:330px}
+  .mk56-hero-photo{left:0;right:auto;width:54%;top:0;bottom:0}
+  .mk56-hero-photo img{height:100%!important;width:100%!important;object-fit:cover!important;object-position:center 25%!important}
+  .mk56-hero .mk56-hero-in{justify-content:flex-start;padding-top:28px;padding-bottom:44px}
+  .mk56-hero-txt{width:44%;max-width:540px}
+  /* faint mockup decorations stay on the light panel, in the text column empty left margin / bottom band - never on the text */
+  .mk56-doodle-plane{left:55%;right:auto;top:14px}
+  .mk56-doodle-book{left:55%;right:auto;top:255px}
+  .mk56-doodle-star1{left:57%;right:auto;top:100px}
+  .mk56-doodle-star2{left:60%;right:auto;top:10px}
+}
+@media (max-width:900px){
+  /* doodles + Big Ben hidden once the hero stacks (they would sit on the photo / text) */
+  .mk56-doodle{display:none}
+  .mk56-bigben{display:none}
+  /* #5: trophy/title ON TOP, carousel below (band is already a column here) */
+  .mk56-top-head{order:-1}
+  .mk56-top-car{order:2}
+}
+@media (max-width:760px){
+  /* #1 header: small logo (no giant chip, no negative margin pulling it above the viewport), buttons fit on one row */
+  .mk56-logo{margin-top:0;padding:4px 8px 3px;border-radius:12px}
+  .mk56-hdr .mk56-logo-img{width:72px;height:auto}
+  .mk56-hdr .mk56-hdr-in{gap:6px;flex-wrap:nowrap;min-width:0}
+  .mk56-hdr .mk56-hdr-acts{gap:6px;min-width:0;flex-wrap:nowrap}
+  .mk56-hdr .mk56-hdr-acts .mk56-login{padding:7px 10px;font-size:12px;white-space:nowrap}
+  .mk56-hdr .mk56-hdr-acts .mk56-gold-btn{padding:8px 12px;font-size:12.5px;white-space:nowrap}
+  .mk56-nav-toggle{width:36px;height:36px;flex:0 0 auto}
+  /* #2 hero: photo fills its box (no thin strip, no empty gap); text directly under the photo */
+  .mk56-hero .mk56-hero-photo{height:210px}
+  .mk56-hero .mk56-hero-photo img{height:210px!important;width:100%!important;object-fit:cover!important;object-position:center 25%!important}
+  .mk56-hero .mk56-hero-in{padding:14px 12px 30px}
+  .mk56-hero .mk56-hero-search .mk-find-input{font-size:13.5px}
+  .mk56-hero .mk-find-go{padding:9px 16px!important;font-size:14px}
+  .mk56-search-cap{width:30px;height:30px}
+  .mk56-search-cap svg{width:20px;height:20px}
+  /* #4 sesame: mascot fully visible, centered on top; column layout; Big Ben hidden (ABC already hidden at <=900px) */
+  .mk56-sesame{flex-direction:column;align-items:center;text-align:center;padding:20px 14px 22px}
+  .mk56-sesame-mascot{width:96px;height:96px;order:-1;align-self:center;margin:0 auto;display:block;position:static;transform:none}
+  .mk56-sesame-ben{display:none}
+  /* #5 top-of-month: carousel below as a 2x2 grid (all 4 fully visible, no clipping, no arrows) */
+  .mk56-top .mk56-top-track{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0}
+  .mk56-top .mk56-top-card{min-width:0;flex-direction:column;text-align:center;gap:6px;padding:10px 6px}
+  .mk56-top-tx b,.mk56-top-tx small{white-space:normal}
+  .mk56-top-av{width:56px;height:56px}
+  .mk56-top-arrow{display:none}
+  .mk56-top{margin:6px 12px 22px;padding:16px 14px}
+  /* #6 why-cards: single column, full width */
+  .mk56-why .mk56-why-grid{grid-template-columns:1fr}
+  .mk56-why{margin:8px 12px 24px}
+  /* #7 footer CTA: stack vertically, centered */
+  .mk56-footcta-in{flex-direction:column;text-align:center;padding:20px 16px 24px;gap:10px}
+  .mk56-footcta-tx{align-items:center}
+  .mk56-footcta-cap svg{width:44px;height:44px}
+}
+@media (max-width:560px){
+  /* #1 header on very small phones: shorter create-account label, tighter buttons */
+  .mk56-acts-full{display:none}
+  .mk56-acts-short{display:inline}
+  .mk56-hdr .mk56-logo-img{width:64px}
+  .mk56-hdr .mk56-hdr-acts .mk56-login{padding:6px 8px;font-size:11px}
+  .mk56-hdr .mk56-hdr-acts .mk56-gold-btn{padding:7px 10px;font-size:12px}
+  .mk56-nav-toggle{width:34px;height:34px;font-size:16px}
+}
+
 
 </style>
   <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
