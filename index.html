@@ -420,6 +420,55 @@ body.mk56-home{overflow-x:hidden;overflow-x:clip}
   .mk56-hdr .mk56-hdr-acts .mk56-gold-btn{padding:7px 10px;font-size:12px}
   .mk56-nav-toggle{width:34px;height:34px;font-size:16px}
 }
+/* --- makan-58: match the mockup exactly at desktop-site width (Wael 2026-12-11: "صورة الموقع مختلفة برضو عن التصميم تماما" + "قارن الصورتين" + "و انا عايز زيها") --- */
+/* (1) Sesame banner un-mirrored: DOM order is mascot, txt, button, ABC — the page is RTL so the row renders right-to-left; forcing LTR on the row restores the mockup order (mascot LEFT, title center, button right of title, ABC RIGHT). Inner Arabic text stays RTL; language chips stay English/Deutsch/Français left-to-right as in the mockup. */
+.mk56-sesame{direction:ltr}
+.mk56-sesame-txt{direction:rtl}
+.mk56-sesame-langs{direction:ltr}
+/* (2) Big Ben visible behind the ABC on the right (was rgba .10, nearly invisible) — and the
+   banner reserves its own space at the right so the tower sits BESIDE the ABC, never under the "C".
+   NOTE: the app's global rule ".mk-app>*:not(...){padding-inline:16px}" (specificity 0,3,2,
+   external stylesheet, loaded after this <style>) beats every plain .mk56-* padding rule —
+   the !important below is the only thing that wins, same pattern as the makan-57 nav fix. */
+.mk56-sesame-ben{width:68px;height:144px;color:rgba(1,45,106,.38)}
+@media (min-width:901px){
+  .mk56-sesame{padding-right:84px!important}
+}
+/* hero column uses the <picture> sources at >=901px; the picture element must fill the photo box like the img did */
+.mk56-hero-photo picture{display:block;width:100%;height:100%}
+@media (min-width:901px) and (max-width:1100px){
+  /* (3) smaller logo mark for the tablet range (nav itself hides behind the hamburger, see below) */
+  .mk56-hdr .mk56-logo-img{height:64px}
+  /* (5) top-month: all 4 people fit at 901-1100px (smaller trophy, avatars, gaps) */
+  .mk56-top{padding:14px 16px}
+  .mk56-top-inner{gap:12px}
+  .mk56-top-trophy{font-size:40px}
+  .mk56-top-head h2{font-size:20px}
+  .mk56-top-head p{font-size:12.5px}
+  .mk56-top-car{gap:6px}
+  .mk56-top-track{gap:8px}
+  .mk56-top-card{min-width:0;gap:8px}
+  .mk56-top-av,.mk56-av-svg{width:52px;height:52px}
+  .mk56-top-tx b{font-size:13.5px}
+  .mk56-top-tx small{font-size:11.5px}
+  .mk56-top-arrow{width:36px;height:36px;font-size:20px}
+  .mk56-top-crown{font-size:14px;top:-9px}
+}
+@media (max-width:1100px){
+  /* (3) header: the 4 nav items + both buttons + logo do not fit in one row at 901-1100px (the login pill covered "خريطة المنصة" on Wael's phone at ~980px); the hamburger toggle already exists for mobile — this only extends its breakpoint so nothing can overlap at ANY width in this range */
+  .mk56-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#041745;flex-direction:column;align-items:stretch;padding:10px 16px 14px;gap:4px;border-radius:0 0 18px 18px;box-shadow:0 14px 24px rgba(0,0,0,.3);z-index:70}
+  .mk56-nav.mk56-nav-open{display:flex}
+  .mk56-nav a{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .mk56-nav-toggle{display:block}
+}
+@media (max-width:900px){
+  /* (2) Big Ben stays hidden on mobile/tablet where the banner crowds (ABC is hidden here too) */
+  .mk56-sesame-ben{display:none}
+}
+@media (max-width:760px){
+  /* (1) mobile column: ABC back below the button (order: mascot, title, chips, button, ABC) */
+  .mk56-sesame-abc{display:flex;font-size:40px;justify-content:center;margin-top:4px}
+}
 
 
 </style>
