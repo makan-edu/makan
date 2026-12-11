@@ -60,6 +60,117 @@ html{scroll-padding-top:96px}
 .mk-trophy-tx{position:absolute;right:18px;top:50%;transform:translateY(-50%);text-align:center;z-index:2;max-width:62%}
 .mk-trophy-tx b{display:block;color:#fff;font-size:clamp(16px,3.4vw,24px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .mk-trophy-tx span{display:inline-block;margin-top:10px;background:linear-gradient(180deg,#FFBB3C,#F5AC23);color:#3A2602;font-weight:800;font-size:15px;padding:9px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+
+/* --- makan-55 homepage redesign --- */
+/* utility strip above the main header row (desktop only; mobile keeps the existing header) */
+.mk55-util{background:#041745;border-bottom:1px solid rgba(246,150,4,.35)}
+.mk55-util-in{display:flex;align-items:center;gap:14px;padding:6px 0}
+.mk55-util-links{display:flex;align-items:center;gap:18px;flex:1;min-width:0}
+.mk55-util-links a{color:#DAE1F1;text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+.mk55-util-links a:hover{color:#FFC14D}
+.mk55-util-login{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;white-space:nowrap}
+.mk55-util-login:hover{background:rgba(255,255,255,.12)}
+.mk55-util .btn-gold{margin-inline-start:8px}
+@media (max-width:700px){.mk55-util{display:none!important}}
+@media (min-width:701px){.hacts .hdr-login,.hacts .btn-gold,.hacts .hdr-me,.hacts .hdr-out{display:none!important}}
+/* visitor bar sits below the taller header on desktop */
+@media (min-width:981px){.visitor-bar{top:104px!important}}
+/* hero */
+.mk55-hero{background:linear-gradient(180deg,#F4F7FE 0%,#fff 70%);border-radius:0 0 26px 26px;padding:30px 18px 22px}
+.mk55-hero-main{display:flex;align-items:center;gap:26px;max-width:1080px;margin:0 auto}
+.mk55-hero .mk2-hero-txt{flex:1 1 auto;text-align:start}
+.mk55-hero .mk2-hero-title{font-size:clamp(26px,4.4vw,44px);line-height:1.25}
+.mk55-gold-w{color:#F69604}
+.mk55-hero .mk2-hero-tag{justify-content:flex-start;margin:12px 0 6px}
+.mk55-hero-sub{margin:0;color:#3D4A63;font-size:16px;font-weight:600}
+.mk55-hero .mk2-hero-img{flex:0 0 46%;max-width:520px;height:300px}
+.mk55-hero .mk-find{margin:20px auto 0;width:min(860px,100%);border-radius:999px}
+.mk55-gold-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#FFBB3C,#F69604);color:#3A2602;font-weight:800;border:0;border-radius:999px;padding:11px 28px;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px rgba(246,150,4,.35)}
+.mk55-gold-btn:hover{transform:translateY(-1px)}
+.mk55-hero .mk-find-go{flex:0 0 auto}
+@media (max-width:760px){
+.mk55-hero{padding:18px 12px 16px}
+.mk55-hero-main{flex-direction:column;gap:14px}
+.mk55-hero .mk2-hero-img{order:-1;flex:none;width:100%;max-width:none;height:190px}
+.mk55-hero .mk2-hero-txt{text-align:center}
+.mk55-hero .mk2-hero-tag{justify-content:center}
+.mk55-hero .mk-find{border-radius:22px}
+}
+/* quick strip: 5 items, wrap on small screens */
+@media (max-width:560px){
+.mk2-quick{flex-wrap:wrap}
+.mk2-quick a{flex:1 1 30%;border-top:1px solid #E9ECF2}
+}
+/* sesame games banner */
+.mk55-sesame{position:relative;display:flex;align-items:center;gap:20px;background:linear-gradient(120deg,#BFE9F2,#7FD4E6 45%,#FDE9B8);border-radius:20px;padding:20px 24px;margin:18px 0;overflow:hidden;box-shadow:0 10px 26px rgba(1,45,106,.12)}
+.mk55-sesame-mascot{width:110px;height:110px;object-fit:contain;flex:0 0 auto}
+.mk55-sesame-txt{flex:1;min-width:0;text-align:start}
+.mk55-sesame-txt h2{margin:0;font-size:clamp(20px,3.4vw,28px);color:#012D6A}
+.mk55-sesame-txt p{margin:4px 0 10px;color:#12324F;font-weight:600}
+.mk55-sesame-langs{display:flex;gap:8px;flex-wrap:wrap}
+.mk55-sesame-langs span{background:rgba(255,255,255,.85);border:1px solid rgba(1,45,106,.15);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:#012D6A}
+.mk55-sesame-cta{display:flex;flex-direction:column;gap:8px;align-items:center;flex:0 0 auto}
+.mk55-sesame-path{color:#012D6A;font-weight:700;text-decoration:none;font-size:14px}
+.mk55-sesame-abc{position:absolute;inset-inline-end:10px;top:6px;font-size:44px;font-weight:900;letter-spacing:2px;color:rgba(1,45,106,.10);pointer-events:none}
+@media (max-width:760px){
+.mk55-sesame{flex-direction:column;text-align:center;padding:18px 14px}
+.mk55-sesame-mascot{width:84px;height:84px}
+.mk55-sesame-txt{text-align:center}
+.mk55-sesame-langs{justify-content:center}
+.mk55-sesame-abc{display:none}
+}
+/* top-25 carousel (real honor-board data) */
+.mk55-top{background:linear-gradient(120deg,#071433,#012D6A 55%,#0A276B);border-radius:20px;padding:18px 20px;margin:18px 0;color:#fff;box-shadow:0 14px 30px -14px rgba(7,20,51,.55)}
+.mk55-top-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mk55-top-trophy{font-size:34px}
+.mk55-top-head h2{margin:0;color:#FFC14D;font-size:22px}
+.mk55-top-head p{margin:2px 0 0;color:#DAE1F1;font-size:13.5px}
+.mk55-top-all{margin-inline-start:auto;color:#3A2602;background:linear-gradient(180deg,#FFBB3C,#F69604);border-radius:999px;padding:8px 16px;font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap}
+.mk55-top-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.mk55-top-card{position:relative;flex:0 0 168px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.mk55-top-card b{font-size:14px}
+.mk55-top-card small{color:#DAE1F1;font-size:12px}
+.mk55-top-av{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #FFC14D}
+.mk55-top-init{display:flex;align-items:center;justify-content:center;background:#617CBA;color:#fff;font-size:24px;font-weight:800}
+.mk55-medal{position:absolute;top:6px;inset-inline-start:8px;font-size:18px}
+.mk55-rank{position:absolute;top:8px;inset-inline-start:10px;font-size:13px;font-weight:800;color:#FFC14D}
+.mk55-top-stu{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;color:#DAE1F1}
+.mk55-top-stu a{color:#FFC14D;font-weight:700;text-decoration:none}
+.mk55-top .mk-empty{margin:0}
+/* why choose makan */
+.mk55-why{margin:22px 0}
+.mk55-why-h{text-align:center;color:#012D6A;font-size:clamp(20px,3.4vw,26px);margin:0 0 14px}
+.mk55-why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mk55-why-card{background:#fff;border:1px solid #E2E6EE;border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 4px 14px rgba(10,30,78,.08)}
+.mk55-why-ico{font-size:30px}
+.mk55-why-card b{font-size:14.5px;color:#012D6A}
+.mk55-why-card small{color:#4B5563;font-size:12.5px;line-height:1.6}
+@media (max-width:900px){.mk55-why-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.mk55-why-grid{grid-template-columns:repeat(2,1fr)}}
+/* floating bot bubble */
+.mk55-bubble{position:fixed;right:16px;bottom:16px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mk55-bubble-card{position:relative;background:#fff;border:1px solid #E2E6EE;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px rgba(1,45,106,.25);max-width:240px;display:flex;flex-direction:column;gap:4px}
+.mk55-bubble-card b{color:#012D6A;font-size:14.5px}
+.mk55-bubble-card span{color:#4B5563;font-size:13px}
+.mk55-bubble-go{align-self:flex-start;background:linear-gradient(180deg,#FFBB3C,#F69604);color:#3A2602;border:0;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13.5px;cursor:pointer;margin-top:6px}
+.mk55-bubble-x{position:absolute;top:4px;inset-inline-end:6px;background:none;border:0;cursor:pointer;color:#6B7280;font-size:14px;padding:4px}
+.mk55-bubble-btn{width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#012D6A,#0A276B);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 10px 24px rgba(1,45,106,.4)}
+@media (max-width:560px){.mk55-bubble-card{display:none}}
+/* dark mode */
+[data-theme=dark] .mk55-hero{background:linear-gradient(180deg,#0A1730,#071022)}
+[data-theme=dark] .mk55-hero-sub{color:#C2CDE8}
+[data-theme=dark] .mk55-why-card{background:#0E1B33;border-color:rgba(255,255,255,.12)}
+[data-theme=dark] .mk55-why-card b{color:#E4E9F3}
+[data-theme=dark] .mk55-why-card small{color:#C2CDE8}
+[data-theme=dark] .mk55-why-h{color:#E4E9F3}
+[data-theme=dark] .mk55-sesame{background:linear-gradient(120deg,#123A4A,#0E5A6E 45%,#6B4E12)}
+[data-theme=dark] .mk55-sesame-txt h2{color:#fff}
+[data-theme=dark] .mk55-sesame-txt p{color:#D8ECF2}
+[data-theme=dark] .mk55-sesame-path{color:#FFE1A8}
+[data-theme=dark] .mk55-bubble-card{background:#0E1B33;border-color:rgba(255,255,255,.14)}
+[data-theme=dark] .mk55-bubble-card b{color:#E4E9F3}
+[data-theme=dark] .mk55-bubble-card span{color:#C2CDE8}
+[data-theme=dark] .mk55-util{background:#030D23}
 </style>
   <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
   <link rel="modulepreload" crossorigin href="assets/vendor-react-wO_Kuur-.js">
